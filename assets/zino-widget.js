@@ -42,7 +42,15 @@
   if (history.length) history.forEach(item => addMessage(item.role, item.content)); else addMessage("assistant", copy.welcome);
   function openPanel() { panel.classList.add("zino-open"); launcher.style.display = "none"; launcher.setAttribute("aria-expanded", "true"); input.focus(); }
   function closePanel() { panel.classList.remove("zino-open"); launcher.style.display = "grid"; launcher.setAttribute("aria-expanded", "false"); }
-  launcher.addEventListener("click", openPanel); close.addEventListener("click", closePanel);\n  function syncLanguage() {\n    const next = getLanguageCopy(); copy = next; root.lang = next.lang; root.dir = next.dir;\n    const status = root.querySelector(".zino-headcopy small"); if (status) status.textContent = next.status;\n    input.placeholder = next.placeholder; input.setAttribute("aria-label", next.placeholder); send.setAttribute("aria-label", next.send);\n    root.querySelector(".zino-footnote").textContent = next.foot;\n    if (history.length === 0 && messages.children.length === 1) messages.firstElementChild.textContent = next.welcome;\n  }\n  new MutationObserver(syncLanguage).observe(document.documentElement, {attributes:true, attributeFilter:["lang","dir"]});
+  launcher.addEventListener("click", openPanel); close.addEventListener("click", closePanel);
+  function syncLanguage() {
+    const next = getLanguageCopy(); copy = next; root.lang = next.lang; root.dir = next.dir;
+    const status = root.querySelector(".zino-headcopy small"); if (status) status.textContent = next.status;
+    input.placeholder = next.placeholder; input.setAttribute("aria-label", next.placeholder); send.setAttribute("aria-label", next.send);
+    root.querySelector(".zino-footnote").textContent = next.foot;
+    if (history.length === 0 && messages.children.length === 1) messages.firstElementChild.textContent = next.welcome;
+  }
+  new MutationObserver(syncLanguage).observe(document.documentElement, {attributes:true, attributeFilter:["lang","dir"]});
   form.addEventListener("submit", async event => {
     event.preventDefault();
     const message = input.value.trim(); if (!message || send.disabled) return;
