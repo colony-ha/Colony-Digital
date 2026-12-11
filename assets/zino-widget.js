@@ -33,10 +33,58 @@
   const launcher = root.querySelector("#zino-launcher"), panel = root.querySelector("#zino-panel");
   const close = root.querySelector("#zino-close"), messages = root.querySelector("#zino-messages");
   const form = root.querySelector("#zino-form"), input = root.querySelector("#zino-input"), send = root.querySelector("#zino-send");
+  function appendInlineText(parent, value) {
+    const pattern = /(\\*\\*[^*]+\\*\\*|`[^`]+`|\\[[^\\]]+\\]\\(https:\\/\\/[^)\\s]+\\))/g;
+    let last = 0;
+    for (const match of value.matchAll(pattern)) {
+      if (match.index > last) parent.appendChild(document.createTextNode(value.slice(last, match.index)));
+      const token = match[0];
+      if (token.startsWith("**")) {
+        const strong = document.createElement("strong");
+        strong.textContent = token.slice(2, -2);
+        parent.appendChild(strong);
+      } else if (token.startsWith("`")) {
+        const code = document.createElement("code");
+        code.textContent = token.slice(1, -1);
+        parent.appendChild(code);
+      } else {
+        const parsed = token.match(/^\\[([^\\]]+)\\]\\((https:\\/\\/[^)\\s]+)\\)$/);
+        if (parsed) {
+          const link = document.createElement("a");
+          link.textContent = parsed[1];
+          link.href = parsed[2];
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          parent.appendChild(link);
+        } else parent.appendChild(document.createTextNode(token));
+      }
+      last = match.index + token.length;
+    }
+    if (last < value.length) parent.appendChild(document.createTextNode(value.slice(last)));
+  }
   function addMessage(role, text, extraClass) {
     const item = document.createElement("div");
     item.className = "zino-message " + (role === "user" ? "user" : "bot") + (extraClass ? " " + extraClass : "");
-    item.textContent = text; messages.appendChild(item); messages.scrollTop = messages.scrollHeight; return item;
+    if (role !== "user" && !extraClass) {
+      const lines = String(text).split(/\\r?\\n/);
+      let list = null;
+      for (const line of lines) {
+        const bullet = line.match(/^\\s*[-*]\\s+(.+)$/);
+        if (bullet) {
+          if (!list) { list = document.createElement("ul"); item.appendChild(list); }
+          const li = document.createElement("li");
+          appendInlineText(li, bullet[1]);
+          list.appendChild(li);
+        } else {
+          list = null;
+          const paragraph = document.createElement("div");
+          if (line) appendInlineText(paragraph, line);
+          else paragraph.appendChild(document.createElement("br"));
+          item.appendChild(paragraph);
+        }
+      }
+    } else item.textContent = text;
+    messages.appendChild(item); messages.scrollTop = messages.scrollHeight; return item;
   }
   function saveHistory() { try { sessionStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(-20))); } catch (_) {} }
   if (history.length) history.forEach(item => addMessage(item.role, item.content)); else addMessage("assistant", copy.welcome);
@@ -64,5 +112,25 @@
     } catch (_) { pending.remove(); addMessage("assistant", copy.error); }
     finally { send.disabled = false; input.focus(); }
   });
+  input.addEventListener("input", () => {
+    input.style.height = "auto";
+    input.style.height = Math.min(input.scrollHeight, 100) + "px";
+  });
+  if (window.visualViewport) {
+    const fitMobileChat = () => {
+      if (window.matchMedia("(max-width: 640px)").matches && panel.classList.contains("zino-open")) {
+        panel.style.height = window.visualViewport.height + "px";
+        panel.style.top = window.visualViewport.offsetTop + "px";
+        messages.scrollTop = messages.scrollHeight;
+      } else {
+        panel.style.height = "";
+        panel.style.top = "";
+      }
+    };
+    window.visualViewport.addEventListener("resize", fitMobileChat);
+    window.visualViewport.addEventListener("scroll", fitMobileChat);
+    window.addEventListener("orientationchange", fitMobileChat);
+    input.addEventListener("focus", () => requestAnimationFrame(fitMobileChat));
+  }
   input.addEventListener("keydown", event => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); form.requestSubmit(); } });
 })();
