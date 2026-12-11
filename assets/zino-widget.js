@@ -34,7 +34,7 @@
   const close = root.querySelector("#zino-close"), messages = root.querySelector("#zino-messages");
   const form = root.querySelector("#zino-form"), input = root.querySelector("#zino-input"), send = root.querySelector("#zino-send");
   function appendInlineText(parent, value) {
-    const pattern = /(\\*\\*[^*]+\\*\\*|`[^`]+`|\\[[^\\]]+\\]\\(https:\\/\\/[^)\\s]+\\))/g;
+    const pattern = /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\(https:\/\/[^)\s]+\))/g;
     let last = 0;
     for (const match of value.matchAll(pattern)) {
       if (match.index > last) parent.appendChild(document.createTextNode(value.slice(last, match.index)));
@@ -48,7 +48,7 @@
         code.textContent = token.slice(1, -1);
         parent.appendChild(code);
       } else {
-        const parsed = token.match(/^\\[([^\\]]+)\\]\\((https:\\/\\/[^)\\s]+)\\)$/);
+        const parsed = token.match(/^\[([^\]]+)\]\((https:\/\/[^)\s]+)\)$/);
         if (parsed) {
           const link = document.createElement("a");
           link.textContent = parsed[1];
@@ -66,10 +66,10 @@
     const item = document.createElement("div");
     item.className = "zino-message " + (role === "user" ? "user" : "bot") + (extraClass ? " " + extraClass : "");
     if (role !== "user" && !extraClass) {
-      const lines = String(text).split(/\\r?\\n/);
+      const lines = String(text).split(/\r?\n/);
       let list = null;
       for (const line of lines) {
-        const bullet = line.match(/^\\s*[-*]\\s+(.+)$/);
+        const bullet = line.match(/^\s*[-*]\s+(.+)$/);
         if (bullet) {
           if (!list) { list = document.createElement("ul"); item.appendChild(list); }
           const li = document.createElement("li");
