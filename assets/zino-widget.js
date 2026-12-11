@@ -23,9 +23,9 @@
   root.id = "zino-widget";
   root.innerHTML =
     '<button id="zino-launcher" type="button" aria-label="Open Zino AI" aria-expanded="false">' +
-    '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 29 9h8v7l5 6-4 7v8H29l-5 5-5-5h-8v-8l-4-7 5-6V9h8z" fill="#17120b" stroke="#9a6b1d" stroke-width="1.5"/><rect x="12" y="15" width="24" height="18" rx="7" fill="#f6edda" stroke="#b58a3b" stroke-width="1.5"/><circle cx="19" cy="23" r="2.4" fill="#17120b"/><circle cx="29" cy="23" r="2.4" fill="#17120b"/><path d="M19 28q5 4 10 0" fill="none" stroke="#9b712e" stroke-width="1.8" stroke-linecap="round"/><path d="M24 5V2m-3 0h6" stroke="#b58a3b" stroke-width="2" stroke-linecap="round"/></svg></button>' +
+    '<img src="/assets/ZINO%20AI%20Robot%20Crowned%20Chatbot%20Mascot.png" alt="" aria-hidden="true"></button>' +
     '<section id="zino-panel" role="dialog" aria-label="Zino AI chat" aria-modal="false">' +
-    '<header class="zino-head"><div class="zino-avatar" aria-hidden="true">C</div><div class="zino-headcopy"><strong>ZINO AI <span style="font-size:10px;color:#c8a45a">by COLONY</span></strong><small>' + copy.status + '</small></div><button id="zino-close" type="button" aria-label="Close chat">×</button></header>' +
+    '<header class="zino-head"><div class="zino-avatar" aria-hidden="true"><img src="/assets/ZINO%20AI%20Robot%20Crowned%20Chatbot%20Mascot.png" alt=""></div><div class="zino-headcopy"><strong>ZINO AI <span style="font-size:10px;color:#c8a45a">by COLONY</span></strong><small>' + copy.status + '</small></div><button id="zino-close" type="button" aria-label="Close chat">×</button></header>' +
     '<div id="zino-messages" aria-live="polite"></div>' +
     '<form class="zino-compose" id="zino-form"><textarea id="zino-input" rows="1" maxlength="2000" placeholder="' + copy.placeholder + '" aria-label="' + copy.placeholder + '"></textarea><button id="zino-send" type="submit" aria-label="' + copy.send + '">➤</button></form>' +
     '<div class="zino-footnote">' + copy.foot + '</div></section>';
