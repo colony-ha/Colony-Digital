@@ -1,6 +1,8 @@
 #zino-widget{--zino-gold:#d9a943;--zino-gold2:#f7d77e;--zino-bg:#080705;--zino-panel:#14100a;--zino-line:#6d5126;--zino-text:#fff2d5;font-family:Arial,Tahoma,sans-serif;position:relative;z-index:99990;color:var(--zino-text)}
 #zino-launcher{position:fixed;right:24px;bottom:24px;width:66px;height:66px;border:2px solid var(--zino-gold2);border-radius:50%;background:radial-gradient(circle at 35% 25%,#fff8dc,#d6b35e 35%,#17110a 72%);color:#171006;box-shadow:0 5px 28px #000b,0 0 18px #d9a94366;display:grid;place-items:center;cursor:pointer}
-#zino-launcher svg{width:38px;height:38px}
+#zino-launcher img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.zino-avatar{overflow:hidden}
+.zino-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 #zino-launcher:after{content:"";position:absolute;right:2px;top:2px;width:11px;height:11px;background:#38c878;border:2px solid #090704;border-radius:50%}
 #zino-panel{position:fixed;right:24px;bottom:102px;width:min(390px,calc(100vw - 32px));height:min(590px,calc(100vh - 130px));background:#090806;border:1px solid #98702e;border-radius:20px;box-shadow:0 18px 65px #000c,0 0 28px #d9a94324;display:none;overflow:hidden;flex-direction:column}
 #zino-panel.zino-open{display:flex}
