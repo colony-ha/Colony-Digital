@@ -13,8 +13,13 @@
 .zino-message.bot{align-self:flex-start;background:#1a150d;border:1px solid #4f3c1c;color:#f6e8c8;border-bottom-left-radius:4px}
 .zino-message.user{align-self:flex-end;background:linear-gradient(120deg,#b9852f,#e4bd66);color:#1a1206;border-bottom-right-radius:4px}
 .zino-message.pending{opacity:.7;font-style:italic}
+.zino-message strong{color:#f7d77e;font-weight:700}
+.zino-message ul{margin:5px 0;padding-inline-start:20px}
+.zino-message li{margin:3px 0}
+.zino-message a{color:#f7d77e;text-decoration:underline;text-underline-offset:2px}
+.zino-message code{padding:2px 5px;border-radius:5px;background:#090705;color:#f7d77e;font-family:Consolas,monospace;font-size:.92em}
 .zino-compose{display:flex;gap:8px;padding:11px;border-top:1px solid #4e3b1c;background:#100d08}
-#zino-input{flex:1;min-width:0;resize:none;max-height:100px;min-height:42px;padding:11px 12px;border:1px solid #66502b;border-radius:12px;background:#080705;color:#fff2d5;font:inherit;font-size:13px;outline:none}
+#zino-input{flex:1;min-width:0;resize:none;overflow-y:auto;max-height:100px;min-height:42px;padding:11px 12px;border:1px solid #66502b;border-radius:12px;background:#080705;color:#fff2d5;font:inherit;font-size:13px;outline:none}
 #zino-input:focus{border-color:var(--zino-gold2)}
 #zino-send{width:44px;min-width:44px;border:0;border-radius:12px;background:linear-gradient(135deg,#f7d77e,#b47b25);color:#211606;font-size:19px;font-weight:bold;cursor:pointer}
 #zino-send:disabled{opacity:.5;cursor:wait}
