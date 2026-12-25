@@ -1,0 +1,149 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>صانع دعوة الزفاف</title><style>
+:root{--gold:#b77c58;--ink:#5d514b}*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:18px;background:radial-gradient(circle at top,#fffdfb,#f1e1d5);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}header{text-align:center;margin:4px auto 18px}h1{color:var(--gold);font-size:26px;margin:8px}header p{color:#84746a;line-height:1.8;margin:4px}.layout{max-width:1320px;margin:auto;display:grid;grid-template-columns:minmax(320px,410px) minmax(0,1fr);gap:18px;align-items:start}.panel{background:#fffdfa;border:1px solid #d9b9a3;border-radius:18px;padding:20px;box-shadow:0 12px 32px #8d6d5a1c;min-width:0}.panel h2{font-size:19px;margin:0 0 16px;color:#9b6e51}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.wide{grid-column:1/-1}label{display:block;font-size:13px;margin-bottom:7px}input,textarea{font:inherit;width:100%;border:1px solid #d8c2b3;border-radius:9px;padding:11px;background:#fff;color:#443832;min-width:0}textarea{min-height:75px;resize:vertical}input:focus,textarea:focus{outline:2px solid #d9b9a3}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}button{font:inherit;border:0;border-radius:28px;padding:12px 16px;cursor:pointer}button:disabled{opacity:.6;cursor:not-allowed}.primary{background:#c58e70;color:white;flex:1}.secondary{background:#f8eee7;color:#805c49}.preview-panel{position:sticky;top:12px}.preview-shell{border:1px solid #e7d4c8;border-radius:13px;overflow:hidden;background:#fff;min-height:600px}.preview-shell iframe{display:block;width:100%;height:760px;border:0;background:white}.result{margin-top:15px;padding:14px;background:#f8eee7;border-radius:12px}.result[hidden]{display:none}.url{direction:ltr;text-align:left}.hint{font-size:12px;line-height:1.7;color:#89796f}.back{text-align:center;font-size:12px;margin:20px}.back a{color:#986b50}@media(max-width:850px){body{padding:10px}.layout{grid-template-columns:1fr}.preview-panel{position:static;grid-row:2}.preview-shell iframe{height:720px}.panel{padding:15px}}@media(max-width:440px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}h1{font-size:22px}.preview-shell iframe{height:700px}}
+</style></head><body><header><h1>🌹 صانع دعوة الزفاف</h1><p>عمّر المعلومات وشوف المعاينة تتبدل مباشرة، ومن بعد أنشئ رابط الزبون.</p></header>
+<div class="layout"><section class="panel"><h2>📝 معلومات العروسين والحفل</h2><form id="form"><div class="grid">
+<div><label for="groom">اسم العريس</label><input id="groom" placeholder="اسم العريس" required></div><div><label for="bride">اسم العروس</label><input id="bride" placeholder="اسم العروس" required></div>
+<div><label for="date">تاريخ العرس</label><input id="date" type="date" value="2027-11-20" required></div><div><label for="time">الساعة</label><input id="time" type="time" value="20:00" required></div>
+<div class="wide"><label for="venue">مكان الحفل</label><input id="venue" placeholder="قاعة الأفراح — وهران" required></div>
+<div class="wide"><label for="phone">رقم واتساب مع رمز البلد</label><input id="phone" type="tel" placeholder="+213..." required></div>
+<div class="wide"><label for="maps">رابط Google Maps (اختياري)</label><input id="maps" type="url" placeholder="https://maps.app.goo.gl/..."></div>
+<div class="wide"><label for="message">رسالة إضافية (اختياري)</label><textarea id="message" placeholder="بكل حب وفرح، يشرفنا دعوتكم لمشاركتنا فرحتنا."></textarea></div></div>
+<div class="actions"><button class="primary" id="submitBtn" type="submit">🔗 إنشاء رابط الزبون</button><button class="secondary" type="reset">مسح المعلومات</button></div></form>
+<section class="result" id="result" hidden><label for="link">رابط الدعوة القصير الجاهز</label><input class="url" id="link" readonly><div class="actions"><button class="primary" id="copy" type="button">نسخ الرابط</button><button class="secondary" id="open" type="button">فتح الدعوة</button></div><p class="hint">الرابط محفوظ سحابياً وقصير ومباشر باسم موقعك، ابعته للزبون.</p></section>
+<section class="result" id="adminPanel">
+<h2>🔐 إدارة روابط الزبائن</h2>
+<label for="adminToken">مفتاح الإدارة (سري)</label>
+<input id="adminToken" type="password" autocomplete="off" placeholder="أدخل WEDDING_ADMIN_TOKEN">
+<p class="hint">بعد الدفع اضغط تفعيل لمدة 30 يوماً. إذا لم يتم الدفع اضغط إلغاء.</p>
+<div id="invitationList"></div>
+</section></section>
+<section class="panel preview-panel"><h2>👀 المعاينة المباشرة</h2><div class="preview-shell"><iframe id="preview" title="معاينة دعوة الزفاف"></iframe></div></section></div>
+<div class="back"><a href="index.html">فتح الموديل الأصلي</a></div>
+<script>
+const $=id=>document.getElementById(id);
+const keys=['groom','bride','date','time','venue','phone','maps','message'];
+const API_URL='https://wedding-card-api.colonyus666.workers.dev';
+const STORAGE_KEY='weddingCardAdminInvitations';
+
+// تحديث المعاينة المباشرة محلياً بسرعة
+function makePreviewUrl(){
+    const u=new URL('index.html',location.href);
+    u.search='';
+    for(const k of keys){
+        const v=$(k).value.trim();
+        if(v)u.searchParams.set(k,v);
+    }
+    // أسماء عامة للمعاينة عندما تكون خانات العروسين فارغة
+    if(!$('groom').value.trim())u.searchParams.set('groom','اسم العريس');
+    if(!$('bride').value.trim())u.searchParams.set('bride','اسم العروس');
+    return u;
+}
+function updatePreview(){$('preview').src=makePreviewUrl().href;}
+let previewTimer;
+document.querySelectorAll('#form input,#form textarea').forEach(el=>el.addEventListener('input',()=>{clearTimeout(previewTimer);previewTimer=setTimeout(updatePreview,180)}));
+
+// حفظ الدعوة عبر Worker ثم اختصار رابطها باستعمال is.gd
+$('form').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const btn=$('submitBtn');
+    const origText=btn.textContent;
+    btn.disabled=true;
+    btn.textContent='⏳ جاري إنشاء الرابط...';
+
+    const payload={};
+    for(const k of keys){
+        const v=$(k).value.trim();
+        if(v) payload[k]=v;
+    }
+
+    try{
+        const saveResponse=await fetch(API_URL+'/api/invitations',{
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body:JSON.stringify(payload)
+        });
+        const saved=await saveResponse.json();
+        if(!saveResponse.ok || !saved.success || !saved.id){
+            throw new Error(saved.error || 'Save failed');
+        }
+
+        const publicUrl=new URL('./',location.href);
+        publicUrl.search='';
+        publicUrl.searchParams.set('id',saved.id);
+
+        let finalUrl=publicUrl.href;
+        try{
+            const shortResponse=await fetch(API_URL+'/api/shorten',{
+                method:'POST',
+                headers:{'Content-Type':'application/json'},
+                body:JSON.stringify({url:publicUrl.href})
+            });
+            const shortened=await shortResponse.json();
+            if(shortResponse.ok && shortened.success && shortened.shortUrl){
+                finalUrl=shortened.shortUrl;
+            }
+        }catch(shortError){
+            console.warn('Short link unavailable; using full invitation URL.',shortError);
+        }
+
+        $('link').value=finalUrl;
+        $('result').hidden=false;
+        $('copy').textContent='نسخ الرابط';
+        const records=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');
+        records.unshift({id:saved.id,url:finalUrl,createdAt:new Date().toISOString(),status:'pending'});
+        localStorage.setItem(STORAGE_KEY,JSON.stringify(records.slice(0,100)));
+        renderInvitationList();
+    }catch(err){
+        console.error(err);
+        alert('تعذّر إنشاء الدعوة. تأكد من الاتصال وحاول مرة أخرى.');
+    }finally{
+        btn.disabled=false;
+        btn.textContent=origText;
+    }
+});
+
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('link').value);$('copy').textContent='تم النسخ ✓'}catch(e){$('link').focus();$('link').select();document.execCommand('copy');$('copy').textContent='انسخ الرابط المحدد'}});
+$('open').addEventListener('click',()=>{if($('link').value)window.open($('link').value,'_blank','noopener')});
+$('form').addEventListener('reset',()=>{setTimeout(()=>{$('result').hidden=true;updatePreview()},0)});
+
+function renderInvitationList(){
+ const records=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');
+ const host=$('invitationList');
+ if(!records.length){host.innerHTML='<p class="hint">لا توجد روابط محفوظة على هذا الجهاز حتى الآن.</p>';return;}
+ host.innerHTML=records.map((r,i)=>{
+   const status=r.status==='paid'?'مفعّل':r.status==='cancelled'?'ملغى':'بانتظار الدفع';
+   const safeId=String(r.id).replace(/[^a-zA-Z0-9]/g,'');
+   return '<div class="result" style="margin:10px 0"><strong>'+status+'</strong><div class="hint" dir="ltr">'+safeId+'</div><div class="actions">'+
+    (r.status==='pending'?'<button class="primary" type="button" data-action="activate" data-id="'+safeId+'">تفعيل 30 يوماً</button>':'')+
+    ((r.status==='pending'||r.status==='paid')?'<button class="secondary" type="button" data-action="cancel" data-id="'+safeId+'">إلغاء الرابط</button>':'')+
+    '<button class="secondary" type="button" data-action="open" data-index="'+i+'">فتح الرابط</button></div></div>';
+ }).join('');
+}
+$('invitationList').addEventListener('click',async e=>{
+ const btn=e.target.closest('button[data-action]');
+ if(!btn)return;
+ const action=btn.dataset.action;
+ const records=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');
+ const record=action==='open'?records[Number(btn.dataset.index)]:records.find(x=>x.id===btn.dataset.id);
+ if(!record)return;
+ if(action==='open'){window.open(record.url,'_blank','noopener');return;}
+ const token=$('adminToken').value.trim();
+ if(!token){alert('أدخل مفتاح الإدارة أولاً.');return;}
+ if(!confirm(action==='activate'?'تأكيد تفعيل الدعوة لمدة 30 يوماً؟':'تأكيد إلغاء الدعوة نهائياً؟'))return;
+ btn.disabled=true;
+ try{
+  const response=await fetch(API_URL+(action==='activate'?'/api/admin/activate':'/api/admin/cancel'),{
+   method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},
+   body:JSON.stringify({id:record.id})
+  });
+  const data=await response.json();
+  if(!response.ok||!data.success)throw new Error(data.error||'Operation failed');
+  record.status=action==='activate'?'paid':'cancelled';
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(records));
+  renderInvitationList();
+  alert(action==='activate'?'تم تفعيل الرابط لمدة 30 يوماً.':'تم إلغاء الرابط.');
+ }catch(err){alert('فشلت العملية: '+err.message);btn.disabled=false;}
+});
+renderInvitationList();
+updatePreview();
+</script></body></html>
