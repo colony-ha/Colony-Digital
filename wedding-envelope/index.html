@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier Wedding | لوحة إدارة دعوات الزفاف</title>
+<style>
+:root{--ink:#35241f;--gold:#b58b4b;--paper:#fffaf4;--accent:#843b4b;--line:#ead9c5}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;color:var(--ink);background:#f7f2eb}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.topbar{background:#2d2223;color:#fff7eb;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-size:20px;letter-spacing:.3px}.brand span{color:#e4c28a}.topbar small{color:#ddcdb9}
+.layout{max-width:1400px;margin:auto;padding:22px;display:grid;grid-template-columns:310px minmax(0,1fr);gap:20px}
+.sidebar,.workspace{background:#fffdf9;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 30px #39271b0a}.sidebar{padding:18px;height:max-content}.workspace{padding:22px;min-width:0}
+h1,h2,h3,p{margin-top:0}.muted{color:#88786a;font-size:13px;line-height:1.8}.navbtn{width:100%;text-align:right;border:0;background:transparent;padding:13px;border-radius:10px;color:#5c4940;margin:3px 0}.navbtn.active,.navbtn:hover{background:#f2e7d8;color:#57351f}.section{display:none}.section.active{display:block}
+.btn{border:0;border-radius:10px;background:#2d2223;color:#fff7ed;padding:12px 16px}.btn.gold{background:#a77b3c}.btn.light{background:#f3e7d7;color:#50372c}.btn.danger{background:#8b3541}.btn:disabled{opacity:.45;cursor:not-allowed}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:flex;flex-direction:column;gap:7px;min-width:0}.field label{font-size:13px;color:#715b4b}.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid #e1d1bd;border-radius:9px;background:#fffdfa;color:#3b2a24}.field textarea{min-height:80px;resize:vertical}.wide{grid-column:1/-1}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.themes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}.theme{border:2px solid transparent;border-radius:14px;overflow:hidden;background:white;text-align:right;padding:0;color:#45342b}.theme.selected{border-color:#9e7138;box-shadow:0 0 0 3px #c59d6326}.swatch{height:100px;position:relative;overflow:hidden}.swatch:after{content:"✿ ❀ ✧";position:absolute;inset:12px;color:#fff9e9;font-size:23px;opacity:.8}.sw-romantic{background:linear-gradient(135deg,#f6d6d5,#a94d63)}.sw-luxe{background:linear-gradient(135deg,#f6e6bd,#7b542b)}.sw-royal{background:linear-gradient(135deg,#201d35,#76528e)}.sw-garden{background:linear-gradient(135deg,#d9e6c7,#547b57)}.theme strong{display:block;padding:10px 10px 3px;font-size:14px}.theme small{display:block;padding:0 10px 10px;color:#88776a}
+.preview-wrap{border-radius:15px;overflow:hidden;border:1px solid #e5d3ba;background:#f6eee2}.preview{min-height:620px;position:relative;overflow:hidden;display:flex;justify-content:center;align-items:center;padding:25px 14px;background:var(--bg);color:var(--text)}.preview[data-theme="romantic"]{--bg:#f7e3e0;--text:#702e43;--accent:#a84461;--gold:#b77c62;background:radial-gradient(ellipse,#fff7f2,#f0cdd0)}.preview[data-theme="luxe"]{--bg:#f5ead0;--text:#67431f;--accent:#855e2e;--gold:#b48a45;background:radial-gradient(ellipse,#fff9e8,#dfc18a)}.preview[data-theme="royal"]{--bg:#242139;--text:#fff0d0;--accent:#b89bd8;--gold:#d7b56d;background:radial-gradient(ellipse,#45405e,#171626)}.preview[data-theme="garden"]{--bg:#e7eddd;--text:#304b37;--accent:#557d5b;--gold:#b09257;background:radial-gradient(ellipse,#f8f8e9,#c9d9bb)}
+.invcard{width:min(100%,440px);position:relative;text-align:center;border:1px solid var(--gold);padding:28px 22px;background:color-mix(in srgb,var(--bg) 82%,white 18%);box-shadow:0 12px 40px #0002;z-index:2}.preview[data-theme="royal"] .invcard{background:#2d2947dd}.mini-kicker{font-size:11px;letter-spacing:2px}.invcard h2{font-family:Georgia,Tahoma,serif;font-size:clamp(31px,5vw,45px);margin:20px 0;color:var(--gold)}.divider{color:var(--gold);margin:15px}.preview-count{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:15px 0}.preview-count span{background:#ffffff26;border:1px solid var(--gold);padding:8px;min-width:58px;border-radius:6px;font-size:12px}.preview-count b{display:block;font-size:19px}.preview-links{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.preview-links a{padding:9px 11px;border:1px solid var(--gold);border-radius:8px;font-size:12px;color:inherit;text-decoration:none;cursor:pointer}.preview-links a:hover{opacity:.75}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:right;padding:12px;border-bottom:1px solid #eee1d1;font-size:13px}th{background:#f6eee4;color:#735c48}.url{direction:ltr;text-align:left;display:inline-block;color:#76552b;max-width:240px;overflow-wrap:anywhere}.empty{padding:25px;text-align:center;color:#927e6a;background:#faf5ed;border-radius:12px}.notice{background:#f6eddf;border-right:4px solid #b58b4b;padding:12px 14px;border-radius:8px;font-size:13px;line-height:1.9;margin:12px 0}.toast{position:fixed;bottom:18px;left:18px;background:#2d2223;color:white;padding:12px 18px;border-radius:10px;z-index:100;display:none}
+.cover-page{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px;background:#f7eee2}.cover-inner{max-width:500px;text-align:center;position:relative}.cover-envelope{width:270px;height:180px;margin:28px auto;position:relative;cursor:pointer;filter:drop-shadow(0 15px 12px #53351c25)}.envback{position:absolute;inset:0;background:#f7e8ca;border:2px solid #c49a52}.envflap{position:absolute;inset:0;background:#e8c990;clip-path:polygon(0 0,100% 0,50% 62%);z-index:2;transform-origin:top;transition:transform .8s}.envfront{position:absolute;inset:0;background:#f4dfb8;clip-path:polygon(0 0,50% 60%,100% 0,100% 100%,0 100%);z-index:3}.seal{position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);width:63px;height:63px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#c7a052,#70451e);border:4px double #f7e2a6;color:#fff1cc;font-size:26px;z-index:4;transition:.3s}.cover-envelope.open .envflap{transform:rotateX(180deg);opacity:.35}.cover-envelope.open .seal{opacity:0}
+.public-mode .topbar,.public-mode .layout{display:none!important}.public-invitation{position:fixed;inset:0;z-index:40;overflow:auto;align-items:flex-start;justify-content:center;padding:12px;background:#f7eee2}.public-invitation .preview-wrap{width:min(100%,700px);margin:auto}.public-invitation .preview{min-height:100vh}.public-mode .cover-page{z-index:60}.public-mode .cover-inner .muted:last-of-type{display:none}@media(max-width:900px){.layout{grid-template-columns:1fr}.themes{grid-template-columns:repeat(2,minmax(0,1fr))}.preview{min-height:580px}}@media(max-width:520px){.layout{padding:10px}.workspace{padding:13px}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}.topbar{padding:13px}.preview{padding:15px 8px}.invcard{padding:23px 14px}.themes{gap:8px}}
+
+.long-invite{--li-bg:#211d1b;--li-card:#2d2621;--li-text:#fff5e4;--li-gold:#d6b36c;--li-muted:#d5c3a5;direction:rtl;color:var(--li-text);background:var(--li-bg);font-family:Tahoma,Arial,sans-serif;text-align:center;overflow:hidden}
+.long-invite[data-theme="romantic"]{--li-bg:#f8e6e5;--li-card:#fff5f2;--li-text:#702e43;--li-gold:#b77c62;--li-muted:#8d5966}
+.long-invite[data-theme="luxe"]{--li-bg:#f6ecd8;--li-card:#fff8e9;--li-text:#624322;--li-gold:#a77b3c;--li-muted:#8b7458}
+.long-invite[data-theme="garden"]{--li-bg:#e8efdf;--li-card:#f8faef;--li-text:#304b37;--li-gold:#8a9a5b;--li-muted:#62775d}
+.long-invite[data-theme="royal"]{--li-bg:#211e34;--li-card:#302a48;--li-text:#fff0d0;--li-gold:#d7b56d;--li-muted:#c7b6db}
+.long-hero{min-height:100svh;padding:70px 20px 45px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,var(--li-card),var(--li-bg));border-bottom:1px solid color-mix(in srgb,var(--li-gold) 55%,transparent)}
+.long-ornament{color:var(--li-gold);font-size:30px;margin:18px 0}.long-eyebrow,.long-label{letter-spacing:2px;color:var(--li-gold);font-size:13px}.long-small{margin:0;color:var(--li-muted)}.long-hero h1{font-family:Georgia,Tahoma,serif;font-weight:400;font-size:clamp(38px,8vw,68px);line-height:1.5;margin:22px 0;color:var(--li-gold)}.long-hero h1 span{font-size:.55em;color:var(--li-text)}.long-line{color:var(--li-gold);margin:8px}.long-date{font-size:17px;color:var(--li-muted);margin:18px 0 42px}.long-scroll{color:var(--li-text);text-decoration:none;border:1px solid var(--li-gold);border-radius:30px;padding:12px 22px}.long-scroll span{display:block;font-size:20px;margin-top:5px}
+.long-section{padding:75px 22px;min-height:58svh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--li-bg);border-bottom:1px solid color-mix(in srgb,var(--li-gold) 35%,transparent)}.long-section h2{font-family:Georgia,Tahoma,serif;font-weight:400;font-size:clamp(27px,5vw,42px);margin:10px 0 22px;color:var(--li-gold)}.long-flower{font-size:50px;color:var(--li-gold)}.long-copy{max-width:560px;line-height:2.2;font-size:18px;color:var(--li-muted)}.long-details{background:var(--li-card)}.long-detail-card{width:min(100%,430px);padding:20px 18px;margin:8px 0;border:1px solid color-mix(in srgb,var(--li-gold) 65%,transparent);border-radius:12px;background:color-mix(in srgb,var(--li-card) 80%,var(--li-bg));display:flex;flex-direction:column;gap:10px}.long-detail-card span{color:var(--li-muted);font-size:13px}.long-detail-card strong{font-size:19px;color:var(--li-text)}.long-count-grid{display:grid;grid-template-columns:repeat(4,minmax(60px,90px));gap:10px}.long-count-grid div{border:1px solid var(--li-gold);border-radius:10px;padding:14px 8px;display:flex;flex-direction:column;gap:8px}.long-count-grid b{font-size:clamp(22px,5vw,32px);color:var(--li-gold)}.long-count-grid span{font-size:12px;color:var(--li-muted)}.long-actions{background:var(--li-card)}.long-action-buttons{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.long-action-buttons a,.long-action-buttons button{font:inherit;color:var(--li-text);background:transparent;border:1px solid var(--li-gold);border-radius:10px;padding:13px 16px;text-decoration:none;cursor:pointer}.long-music-player{width:min(100%,500px);margin-top:18px}.long-footer{margin-top:65px;color:var(--li-gold);line-height:2;font-size:18px}.long-footer div{font-size:12px;color:var(--li-muted);margin-top:12px}\n.flower-rain-layer{position:fixed!important;inset:0!important;overflow:hidden;pointer-events:none;z-index:2147483647!important;isolation:isolate!important}.public-mode #flowerRainLayer{display:block!important;visibility:visible!important;opacity:1!important;z-index:2147483647!important}.public-mode .long-invite{position:relative;z-index:0}.flower-rain{position:absolute;top:-60px;display:block;line-height:1;will-change:transform;animation:flower-rain-fall linear forwards;-webkit-animation:flower-rain-fall linear forwards}@keyframes flower-rain-fall{0%{transform:translate3d(0,0,0) rotate(0deg);opacity:0}8%{opacity:1}100%{transform:translate3d(var(--flower-drift),calc(100vh + 130px),0) rotate(540deg);opacity:0}}@-webkit-keyframes flower-rain-fall{0%{-webkit-transform:translate3d(0,0,0) rotate(0deg);opacity:0}8%{opacity:1}100%{-webkit-transform:translate3d(var(--flower-drift),calc(100vh + 130px),0) rotate(540deg);opacity:0}}
+.public-mode .cover-page{z-index:60}.public-mode #publicInvitation{display:block!important;position:relative;z-index:1;background:var(--li-bg);min-height:100vh}.public-mode .topbar,.public-mode .layout{display:none!important}\n.preview-watermark{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:2147483646;background:#8b3541;color:#fff;padding:10px 18px;border:1px solid #f2d28c;border-radius:30px;font-weight:bold;font-size:14px;box-shadow:0 4px 18px #0004;pointer-events:none;white-space:nowrap}.cover-preview-label{display:inline-block;background:#8b3541;color:#fff;padding:8px 14px;border-radius:20px;margin:10px auto;font-weight:bold}
+
+.demo-page{min-height:100vh;background:#211d1b;color:#fff5e4;padding:28px 16px 50px;direction:rtl;font-family:Tahoma,Arial,sans-serif}
+.demo-head{text-align:center;max-width:700px;margin:0 auto 28px}.demo-head h1{color:#d6b36c;font-size:clamp(26px,5vw,40px);margin:12px 0}.demo-head p{color:#d5c3a5;line-height:1.9}
+.demo-grid{max-width:1000px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.demo-card{border:1px solid #b58b4b;border-radius:15px;background:#2d2621;padding:12px;color:#fff5e4;text-align:center;cursor:pointer;transition:transform .2s,border-color .2s}.demo-card:hover{transform:translateY(-4px);border-color:#f1d18d}
+.demo-art{height:250px;border:1px solid var(--li-gold);background:radial-gradient(ellipse,var(--li-card),var(--li-bg));color:var(--li-text);display:flex;align-items:center;justify-content:center;padding:15px;margin-bottom:12px}
+.demo-art-inner{width:100%;height:100%;border:1px solid var(--li-gold);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:color-mix(in srgb,var(--li-card) 80%,transparent)}
+.demo-art .orn{color:var(--li-gold);font-size:25px}.demo-art small{color:var(--li-muted)}.demo-art strong{font-family:Georgia,Tahoma,serif;color:var(--li-gold);font-size:clamp(22px,4vw,32px);font-weight:400}
+.demo-card h2{font-size:18px;color:#e4c28a;margin:8px 0}.demo-card p{font-size:12px;color:#d5c3a5;margin:0 0 8px}.demo-open{display:inline-block;background:#a77b3c;color:white;border-radius:8px;padding:9px 16px;font-size:13px}
+.demo-back{position:fixed;top:12px;right:12px;z-index:1000;background:#a77b3c;color:white;border:0;border-radius:9px;padding:11px 15px;font:inherit;cursor:pointer}
+@media(max-width:620px){.demo-grid{grid-template-columns:1fr}.demo-art{height:220px}}
+</style></head>
+<body>
+<header class="topbar"><div class="brand">✦ <span>Atelier Wedding</span> <small> | إدارة دعوات الزفاف</small></div><small>لوحة تحكم صاحب المشروع</small></header>
+<div class="layout">
+<aside class="sidebar">
+<h3>لوحة التحكم</h3><p class="muted">أنشئ دعوة، اختار الستايل، وخرّج رابطاً خاصاً لكل زوجين.</p>
+<button class="navbtn active" data-tab="editor">✦ إنشاء / تعديل دعوة</button>
+<button class="navbtn" data-tab="invitations">▤ الدعوات المحفوظة</button>
+<button class="navbtn" data-tab="how">ⓘ كيفاش يخدم الرابط؟</button>
+<div class="notice">كل دعوة جديدة تبدأ بمعاينة صالحة 24 ساعة. بعد تأكيد الدفع فعّلها من قائمة الدعوات لتصبح صالحة 30 يوماً، ويمكنك إلغاؤها في أي وقت.</div>
+</aside>
+<main class="workspace">
+<section class="section active" id="editor">
+<h2 id="editorTitle">إنشاء دعوة جديدة</h2><p class="muted">عمّر المعلومات واختار واحداً من 4 تصاميم. المعاينة تتبدل مباشرة.</p>
+<h3>1. اختار الخلفية والستايل</h3>
+<div class="themes">
+<button class="theme selected" data-theme="romantic"><div class="swatch sw-romantic"></div><strong>رومانسي 🌹</strong><small>وردي وبتلات ورد</small></button>
+<button class="theme" data-theme="luxe"><div class="swatch sw-luxe"></div><strong>فاخر ✨</strong><small>عاجي وذهبي</small></button>
+<button class="theme" data-theme="royal"><div class="swatch sw-royal"></div><strong>ملكي 👑</strong><small>ليلي وذهبي</small></button>
+<button class="theme" data-theme="garden"><div class="swatch sw-garden"></div><strong>حديقة 🌿</strong><small>أخضر وزهور</small></button>
+</div>
+<div class="formgrid">
+<div class="field"><label>اسم العروس</label><input id="bride" value=""></div><div class="field"><label>اسم العريس</label><input id="groom" value=""></div>
+<div class="field"><label>تاريخ ووقت الزفاف</label><input id="date" type="datetime-local" value=""></div><div class="field"><label>الساعة المعروضة</label><input id="time" value=""></div>
+<div class="field"><label>اسم قاعة الأعراس</label><input id="venue" value=""></div><div class="field"><label>رقم واتساب مع رمز الدولة</label><input id="phone" placeholder="2135XXXXXXXX"></div>
+<div class="field wide"><label>رابط القاعة في Google Maps</label><input id="map" placeholder="https://maps.google.com/..."></div>
+<div class="field"><label>رابط قصير خاص بالدعوة (slug)</label><input id="slug" placeholder="amina-youssef"></div>
+<div class="field wide"><label>رسالة الدعوة</label><textarea id="message">بكل حب وفرح، يشرفنا دعوتكم لمشاركتنا أجمل لحظات العمر.</textarea></div>
+</div>
+<div class="actions"><button class="btn gold" id="save">إنشاء رابط معاينة</button><button class="btn light" id="new">تفريغ / دعوة جديدة</button><button class="btn light" id="openCover">معاينة صفحة الفتح</button></div>
+<div class="notice" id="generated" style="display:none"></div>
+<h3 style="margin-top:25px">معاينة مباشرة</h3>
+<div class="preview-wrap"><div class="preview" id="preview" data-theme="romantic">
+<div class="invcard"><div class="mini-kicker">دعوة لحضور حفل زفاف</div><div class="divider">♡ ───── ♡</div><div id="pMessage">بكل حب وفرح، يشرفنا دعوتكم لمشاركتنا أجمل لحظات العمر.</div><h2 id="pNames">أمينة & يوسف</h2><div class="divider">❧ ✧ ❧</div><p id="pDate">15 جوان 2027</p><p id="pVenue">قاعة الأفراح</p><div>باقي على فرحتنا</div><div class="preview-count"><span><b id="d">000</b>يوم</span><span><b id="h">00</b>ساعة</span><span><b id="m">00</b>دقيقة</span><span><b id="s">00</b>ثانية</span></div><div class="preview-links"><a id="whatsappLink" href="#" target="_blank" rel="noopener">💚 واتساب</a><a id="mapLink" href="#" target="_blank" rel="noopener">📍 الخريطة</a></div></div></div></div>
+</section>
+<section class="section" id="invitations"><h2>الدعوات المحفوظة</h2><p class="muted">إدارة الدعوات وحالات الدفع. أدخل المفتاح الإداري لتنفيذ التفعيل أو الإلغاء؛ لا يتم حفظه في المتصفح.</p><div class="notice"><div class="field"><label for="adminToken">المفتاح الإداري</label><input id="adminToken" type="password" autocomplete="off" placeholder="ENVELOPE_ADMIN_TOKEN"></div><small>أدخل المفتاح الذي أضفته في Cloudflare Secret. لا تشاركه مع الزبائن.</small></div><div id="table"></div></section>
+<section class="section" id="how"><h2>كيفاش يخدم URL Generator؟</h2><div class="notice"><b>طريقة العمل:</b> عند الحفظ تُنشأ معاينة صالحة 24 ساعة، ثم بعد الدفع تُفعّل من قائمة الدعوات لتصبح صالحة 30 يوماً. يمكن إلغاء الرابط من نفس القائمة.</div><div class="notice"><b>ملاحظات:</b><br>1. الرابط المختصر يفتح صفحة الدعوة مباشرة.<br>2. كل حفظ جديد ينشئ معاينة جديدة صالحة 24 ساعة. بعد الدفع، تفعيل نفس الدعوة يحول رابطها إلى رابط نهائي لمدة 30 يوماً.<br>3. قائمة الدعوات المحفوظة هنا محلية على هذا المتصفح فقط؛ احتفظ بالرابط المختصر عندك.</div><p>مهم: لا ترفع هذا النموذج كما هو وتعتبره لوحة تحكم آمنة؛ حماية الحساب وقاعدة البيانات لازمة قبل استعمال بيانات الزبائن الحقيقية.</p></section>
+</main></div>
+<div class="cover-page" id="coverPage"><div class="cover-inner"><div class="mini-kicker">دعوة خاصة لك</div><h1 id="coverNames">أمينة & يوسف</h1><p id="coverMessage">بكل حب وفرح، ندعوكم لمشاركتنا أجمل لحظات العمر.</p><div class="cover-envelope" id="env"><div class="envback"></div><div class="envflap"></div><div class="envfront"></div><div class="seal">♡</div></div><button class="btn gold" id="reveal">✉ اضغط هنا لفتح الدعوة</button><p class="muted">اضغط على الختم لفتح الدعوة</p><button class="btn light" id="closeCover">رجوع للوحة التحكم</button></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const API_URL='https://wedding-envelope-api.colonyus666.workers.dev';
+let selectedTheme='romantic',editingSlug=null;
+const themeNames={romantic:'رومانسي',luxe:'فاخر',royal:'ملكي',garden:'حديقة'};
+const flowers={romantic:['🌹','🌸','💗','🌺'],luxe:['✧','✨','🌼','❋'],royal:['✦','✧','👑','❈'],garden:['🌿','🍃','🌼','🌸']};
+function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}
+function getData(){return {bride:$('bride').value.trim()||'العروس',groom:$('groom').value.trim()||'العريس',date:$('date').value,time:$('time').value,venue:$('venue').value,phone:$('phone').value,map:$('map').value,slug:slugify($('slug').value||$('bride').value+'-'+$('groom').value),message:$('message').value,theme:selectedTheme}}
+function slugify(s){return s.toString().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/[^a-z0-9\u0600-\u06ff]+/g,'-').replace(/^-|-$/g,'')||'wedding-invitation'}
+function updatePreview(){let x=getData();$('preview').dataset.theme=selectedTheme;$('pNames').textContent=x.bride+' & '+x.groom;$('pMessage').textContent=x.message;$('pVenue').textContent=x.venue||'قاعة الأفراح';$('pDate').textContent=x.date?new Date(x.date).toLocaleDateString('ar-DZ',{year:'numeric',month:'long',day:'numeric'}):'تاريخ الزفاف';updateActionLinks(x);}
+document.querySelectorAll('.theme').forEach(b=>b.onclick=()=>{selectedTheme=b.dataset.theme;document.querySelectorAll('.theme').forEach(t=>t.classList.toggle('selected',t===b));updatePreview()});
+['bride','groom','date','time','venue','phone','map','slug','message'].forEach(id=>$(id).addEventListener('input',updatePreview));
+function countdown(){let target=new Date($('date').value).getTime(),diff=target-Date.now();if(!Number.isFinite(diff)||diff<=0){['d','h','m','s'].forEach((id,i)=>$(id).textContent=i===0?'000':'00');return}let d=Math.floor(diff/864e5);diff%=864e5;let h=Math.floor(diff/36e5);diff%=36e5;let m=Math.floor(diff/6e4);let s=Math.floor(diff/1e3)%60;$('d').textContent=d;$('h').textContent=String(h).padStart(2,'0');$('m').textContent=String(m).padStart(2,'0');$('s').textContent=String(s).padStart(2,'0')}
+setInterval(countdown,1000);countdown();
+
+function loadDB(){try{return JSON.parse(localStorage.getItem('atelierInvitations')||'{}')}catch(e){return {}}}function saveDB(db){localStorage.setItem('atelierInvitations',JSON.stringify(db))}
+function makeUrl(slug){const x=loadDB()[slug];if(!x)return location.href.split('?')[0].split('#')[0];return x.shortUrl||x.publicUrl||location.href.split('?')[0].split('#')[0]}
+$('save').onclick=async()=>{
+  const btn=$('save');
+  try{
+    const x=getData();
+    if(!x.bride||!x.groom||!x.date){toast('عمّر اسم العروس والعريس وتاريخ الزفاف أولاً');return}
+    let db=loadDB();
+    if(!editingSlug&&db[x.slug]){toast('هذا الاسم موجود في القائمة؛ اختار slug آخر.');return}
+    btn.disabled=true;btn.textContent='جاري إنشاء المعاينة...';
+    const response=await fetch(API_URL+'/api/invitations',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(x)
+    });
+    const result=await response.json();
+    if(!response.ok||!result.success||!result.id)throw new Error(result.error||'تعذر حفظ الدعوة في قاعدة البيانات');
+    const publicUrl=location.href.split('?')[0].split('#')[0]+'?view=invite&id='+encodeURIComponent(result.id);
+    let shortUrl=publicUrl;
+    try{
+      const shortResponse=await fetch(API_URL+'/api/shorten',{
+        method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:publicUrl})
+      });
+      const shortResult=await shortResponse.json();
+      if(shortResponse.ok&&shortResult.success&&/^https:\/\/is\.gd\/[A-Za-z0-9]+$/.test(shortResult.shortUrl||''))shortUrl=shortResult.shortUrl;
+      else console.warn('is.gd shortening unavailable; using full URL',shortResult);
+    }catch(shortError){console.warn('is.gd shortening unavailable; using full URL',shortError)}
+    if(editingSlug&&editingSlug!==x.slug)delete db[editingSlug];
+    db[x.slug]={...x,apiId:result.id,publicUrl,shortUrl,status:'pending',expiresAt:result.previewExpiresAt||result.expiresAt,updatedAt:new Date().toISOString()};
+    try{saveDB(db)}catch(storageError){console.warn('Local list could not be saved',storageError)}
+    editingSlug=x.slug;$('slug').value=x.slug;
+    $('editorTitle').textContent='معاينة دعوة: '+x.bride+' & '+x.groom;
+    $('generated').style.display='block';
+    $('generated').innerHTML='تم إنشاء نسخة المعاينة بنجاح.<br><b>رابط المعاينة للزبون (24 ساعة):</b><br><textarea id="customerUrl" readonly style="width:100%;min-height:90px;direction:ltr;margin:8px 0;padding:8px"></textarea><p class="muted" id="expiryInfo"></p><button class="btn light" id="copyUrl">نسخ رابط المعاينة</button> <button class="btn light" id="previewUrl">فتح المعاينة</button><p class="muted">بعد الدفع، افتح «الدعوات المحفوظة» واضغط «تفعيل بعد الدفع» لتحويل نفس الرابط إلى دعوة نهائية.</p>';
+    $('customerUrl').value=shortUrl;
+    $('expiryInfo').textContent='تنتهي المعاينة: '+new Date(result.previewExpiresAt||result.expiresAt).toLocaleString('ar-DZ');
+    $('copyUrl').onclick=async()=>{try{await navigator.clipboard.writeText(shortUrl);toast('تم نسخ الرابط')}catch(e){$('customerUrl').focus();$('customerUrl').select();toast('انسخ الرابط المحدد')}};
+    $('previewUrl').onclick=()=>{location.href=publicUrl};
+    renderTable();
+    toast(shortUrl===publicUrl?'تم إنشاء المعاينة؛ تعذر الاختصار فاستعمل الرابط الطويل':'تم إنشاء رابط المعاينة المختصر');
+  }catch(e){console.error(e);toast('فشل الحفظ: '+(e.message||'تحقق من الاتصال'))}
+  finally{btn.disabled=false;btn.textContent='إنشاء رابط معاينة'}
+};
+function renderTable(){
+  let db=loadDB(),entries=Object.entries(db);
+  if(!entries.length){$('table').innerHTML='<div class="empty">مازال ما كاين حتى دعوة. أنشئ أول دعوة من قسم الإنشاء.</div>';return}
+  let h='<div class="tablewrap"><table><thead><tr><th>الزوجين</th><th>التصميم</th><th>الحالة</th><th>رابط الزبون</th><th>إجراءات</th></tr></thead><tbody>';
+  for(const [slug,x] of entries){
+    const u=makeUrl(slug),status=x.status||'paid';
+    const statusLabel=status==='pending'?'معاينة غير مفعّلة':status==='cancelled'?'ملغاة':'مفعّلة';
+    const actionButtons=status==='pending'
+      ? '<button class="btn gold" data-activate="'+esc(slug)+'">تفعيل بعد الدفع</button> <button class="btn danger" data-cancel="'+esc(slug)+'">إلغاء</button>'
+      : status==='paid'
+        ? '<button class="btn danger" data-cancel="'+esc(slug)+'">إلغاء الدعوة</button>'
+        : '<span class="muted">متوقفة</span>';
+    h+='<tr><td>'+esc(x.bride)+' & '+esc(x.groom)+'</td><td>'+esc(themeNames[x.theme]||x.theme)+'</td><td>'+statusLabel+'</td><td><span class="url">'+esc(u)+'</span></td><td><button class="btn light" data-edit="'+esc(slug)+'">تعديل</button> <button class="btn light" data-copy="'+esc(slug)+'">نسخ URL</button> '+actionButtons+'</td></tr>';
+  }
+  h+='</tbody></table></div>';$('table').innerHTML=h;
+  $('table').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editInvite(b.dataset.edit));
+  $('table').querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{let u=makeUrl(b.dataset.copy);navigator.clipboard?.writeText(u).then(()=>toast('تم نسخ الرابط')).catch(()=>prompt('انسخ الرابط',u))});
+  $('table').querySelectorAll('[data-activate]').forEach(b=>b.onclick=()=>adminInvitationAction(b.dataset.activate,'activate'));
+  $('table').querySelectorAll('[data-cancel]').forEach(b=>b.onclick=()=>adminInvitationAction(b.dataset.cancel,'cancel'));
+}
+async function adminInvitationAction(slug,action){
+  const token=$('adminToken').value.trim();
+  if(!token){toast('أدخل المفتاح الإداري أولاً');switchTab('invitations');$('adminToken').focus();return}
+  const db=loadDB(),item=db[slug];
+  if(!item||!item.apiId){toast('معرّف الدعوة غير موجود في هذه القائمة');return}
+  if(!confirm(action==='activate'?'تفعيل الدعوة بعد تأكيد الدفع؟':'إلغاء الدعوة نهائياً؟'))return;
+  try{
+    const response=await fetch(API_URL+'/api/admin/'+action,{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},
+      body:JSON.stringify({id:item.apiId})
+    });
+    const result=await response.json();
+    if(!response.ok||!result.success)throw new Error(result.error||'تعذر تنفيذ العملية');
+    item.status=action==='activate'?'paid':'cancelled';
+    if(result.expiresAt)item.expiresAt=result.expiresAt;
+    item.updatedAt=new Date().toISOString();db[slug]=item;saveDB(db);renderTable();
+    toast(action==='activate'?'تم تفعيل الدعوة لمدة 30 يوماً':'تم إلغاء الدعوة وإيقاف رابطها');
+  }catch(error){console.error(error);toast('فشلت العملية: '+(error.message||'تحقق من الاتصال والمفتاح'))}
+}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function editInvite(slug){let x=loadDB()[slug];if(!x)return;for(let k of ['bride','groom','date','time','venue','phone','map','slug','message'])$(k).value=x[k]||'';selectedTheme=x.theme||'romantic';document.querySelectorAll('.theme').forEach(t=>t.classList.toggle('selected',t.dataset.theme===selectedTheme));editingSlug=slug;$('editorTitle').textContent='تعديل دعوة: '+x.bride+' & '+x.groom;$('generated').style.display='block';$('generated').textContent='أنت تعدّل دعوة محفوظة. احفظ بعد التعديلات لتحديثها.';updatePreview();switchTab('editor')}
+function switchTab(id){document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));if(id==='invitations')renderTable()}
+document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+$('new').onclick=()=>{['bride','groom','date','time','venue','phone','map','slug','message'].forEach(id=>$(id).value='');$('bride').value='';$('groom').value='';$('date').value='';$('time').value='';$('venue').value='';$('message').value='بكل حب وفرح، يشرفنا دعوتكم لمشاركتنا أجمل لحظات العمر.';editingSlug=null;$('editorTitle').textContent='إنشاء دعوة جديدة';$('generated').style.display='none';selectedTheme='romantic';document.querySelectorAll('.theme').forEach(t=>t.classList.toggle('selected',t.dataset.theme==='romantic'));updatePreview();countdown()};
+function showCover(x,isPreview=false){$('coverPage').style.display='flex';let oldLabel=$('coverPreviewLabel');if(oldLabel)oldLabel.remove();if(isPreview){const label=document.createElement('div');label.id='coverPreviewLabel';label.className='cover-preview-label';label.textContent='نسخة معاينة – غير مفعّلة';$('coverNames').after(label)}$('coverNames').textContent=x.bride+' & '+x.groom;$('coverMessage').textContent=x.message||'بكل حب وفرح، ندعوكم لمشاركتنا أجمل لحظات العمر.';$('env').classList.remove('open');$('reveal').textContent='✉ اضغط هنا لفتح الدعوة';$('reveal').onclick=()=>{$('env').classList.add('open');setTimeout(()=>showPublic(x),650)};$('env').onclick=$('reveal').onclick}
+$('openCover').onclick=()=>showCover(getData());$('closeCover').onclick=()=>{$('coverPage').style.display='none'};
+function youtubeId(url){try{const u=new URL(url);if(u.hostname==='youtu.be')return u.pathname.slice(1).split('/')[0];if(u.hostname.includes('youtube.com')){if(u.pathname==='/watch')return u.searchParams.get('v');if(u.pathname.startsWith('/embed/'))return u.pathname.split('/')[2];if(u.pathname.startsWith('/shorts/'))return u.pathname.split('/')[2]}return null}catch(e){return null}}function updateActionLinks(x){const wa=$('whatsappLink'),map=$('mapLink');const phone=(x.phone||'').replace(/[^0-9]/g,'');wa.href=phone?'https://wa.me/'+phone+'?text='+encodeURIComponent('دعوة زفاف '+(x.bride||'')+' و '+(x.groom||'')):'#';wa.style.opacity=phone?'1':'.45';wa.onclick=phone?null:e=>{e.preventDefault();toast('زيد رقم واتساب مع رمز الدولة في لوحة الإنشاء')};const mapUrl=(x.map||'').trim();map.href=mapUrl||'#';map.style.opacity=mapUrl?'1':'.45';map.onclick=mapUrl?null:e=>{e.preventDefault();toast('زيد رابط Google Maps تاع القاعة')};} function showPublic(x,isPreview=false){$('coverPage').style.display='none';document.body.classList.add('public-mode');const holder=$('publicInvitation');holder.style.display='block';holder.innerHTML=buildLongInvitation(x);if(isPreview){const mark=document.createElement('div');mark.className='preview-watermark';mark.textContent='نسخة معاينة – غير مفعّلة';holder.appendChild(mark);}const mapBtn=$('longMap'),waBtn=$('longWhatsApp');if(mapBtn){mapBtn.href=(x.map||'').trim()||'#';mapBtn.onclick=!(x.map||'').trim()?e=>{e.preventDefault();toast('مازال ما تحددش موقع القاعة')}:null;}const phone=(x.phone||'').replace(/[^0-9]/g,'');if(waBtn){waBtn.href=phone?'https://wa.me/'+phone+'?text='+encodeURIComponent('دعوة زفاف '+(x.bride||'')+' و '+(x.groom||'')):'#';waBtn.onclick=phone?null:e=>{e.preventDefault();toast('رقم واتساب غير متوفر')};}if(window.flowerRainTimer)clearInterval(window.flowerRainTimer);let rainLayer=document.getElementById('flowerRainLayer');if(!rainLayer){rainLayer=document.createElement('div');rainLayer.id='flowerRainLayer';rainLayer.className='flower-rain-layer';rainLayer.setAttribute('aria-hidden','true');document.body.appendChild(rainLayer)}rainLayer.innerHTML='';if(rainLayer.parentElement!==document.body)document.body.appendChild(rainLayer);const makeFlower=()=>{if(!document.body.classList.contains('public-mode'))return;const flower=document.createElement('span');flower.className='flower-rain';flower.textContent=['🌹','🌸','🌺','🌷','💮'][Math.floor(Math.random()*5)];flower.style.left=(Math.random()*100)+'vw';flower.style.setProperty('--flower-drift',(Math.random()*140-70)+'px');const duration=6+Math.random()*3;flower.style.animationDuration=duration+'s';flower.style.webkitAnimationDuration=duration+'s';flower.style.fontSize=(20+Math.random()*18)+'px';rainLayer.appendChild(flower);setTimeout(()=>flower.remove(),duration*1000+400)};for(let n=0;n<10;n++)setTimeout(makeFlower,n*220);window.flowerRainTimer=setInterval(makeFlower,420);const target=new Date(x.date||'').getTime();const tick=()=>{const d=target-Date.now();const el=id=>holder.querySelector('#'+id);if(!el('longDays'))return;if(!Number.isFinite(d)||d<=0){el('longDays').textContent='0';el('longHours').textContent='00';el('longMinutes').textContent='00';el('longSeconds').textContent='00';return}el('longDays').textContent=Math.floor(d/864e5);el('longHours').textContent=String(Math.floor(d%864e5/36e5)).padStart(2,'0');el('longMinutes').textContent=String(Math.floor(d%36e5/6e4)).padStart(2,'0');el('longSeconds').textContent=String(Math.floor(d%6e4/1e3)).padStart(2,'0')};tick();if(window.longInviteTimer)clearInterval(window.longInviteTimer);window.longInviteTimer=setInterval(tick,1000)}
+function buildLongInvitation(x){const safe=esc;const date=x.date?new Date(x.date).toLocaleDateString('ar-DZ',{year:'numeric',month:'long',day:'numeric'}):'قريباً';const time=safe(x.time||'');return '<main class="long-invite" data-theme="'+safe(x.theme||'luxe')+'"><section class="long-hero"><div class="long-ornament">✦ ❀ ✦</div><p class="long-eyebrow">بكل حب ندعوكم</p><p class="long-small">لحضور حفل زفاف</p><h1>'+safe(x.bride||'العروس')+' <span>&</span> '+safe(x.groom||'العريس')+'</h1><div class="long-line">♡ ───────── ♡</div><p class="long-date">'+date+(time?' · '+time:'')+'</p><a class="long-scroll" href="#longMessage">اكتشفوا دعوتنا <span>↓</span></a></section><section class="long-section long-message" id="longMessage"><div class="long-flower">❧</div><p class="long-label">رسالة من القلب</p><h2>وجودكم يكمل فرحتنا</h2><p class="long-copy">'+safe(x.message||'بكل حب وفرح، يشرفنا دعوتكم لمشاركتنا أجمل لحظات العمر.')+'</p><div class="long-ornament">✧ ❀ ✧</div></section><section class="long-section long-details"><p class="long-label">موعد فرحتنا</p><h2>موعد مع أجمل الذكريات</h2><div class="long-detail-card"><span>التاريخ</span><strong>'+date+'</strong></div>'+(time?'<div class="long-detail-card"><span>الساعة</span><strong>'+time+'</strong></div>':'')+'<div class="long-detail-card"><span>المكان</span><strong>'+safe(x.venue||'قاعة الأفراح')+'</strong></div><div class="long-ornament">✦</div></section><section class="long-section long-countdown"><p class="long-label">نعدّ اللحظات</p><h2>باقي على فرحتنا</h2><div class="long-count-grid"><div><b id="longDays">0</b><span>يوم</span></div><div><b id="longHours">00</b><span>ساعة</span></div><div><b id="longMinutes">00</b><span>دقيقة</span></div><div><b id="longSeconds">00</b><span>ثانية</span></div></div></section><section class="long-section long-actions"><p class="long-label">ننتظركم بكل فرح</p><h2>كونوا جزءاً من حكايتنا</h2><div class="long-action-buttons"><a id="longMap" href="#">📍 موقع القاعة</a><a id="longWhatsApp" href="#">💚 تواصل عبر واتساب</a></div><div class="long-footer">بكل الحب، '+safe(x.bride||'العروس')+' & '+safe(x.groom||'العريس')+' <div>✦ صُنعت هذه الدعوة بمحبة ✦</div></div></section></main>'}
+const params=new URLSearchParams(location.search),rawInvite=params.get('data'),inviteId=params.get('id');
+if(params.get('view')==='demo'){
+  document.body.classList.add('public-mode');
+  if(!$('publicInvitation')){const publicHolder=document.createElement('div');publicHolder.id='publicInvitation';publicHolder.className='public-invitation';publicHolder.style.display='none';document.body.appendChild(publicHolder);}
+  const demo=document.createElement('main');demo.className='demo-page';demo.innerHTML=
+    '<header class="demo-head"><div style="color:#d6b36c;font-size:25px">✦ COLONY DIGITAL ✦</div><h1>اختاروا تصميم دعوتكم</h1><p>أربعة تصاميم أنيقة، اختاروا النمط الأقرب لذوقكم واضغطوا على المعاينة لاكتشاف الدعوة كاملة.</p></header>'+
+    '<section class="demo-grid">'+
+    [
+      ['romantic','رومانسي','وردي ناعم ولمسات من الورود','🌹 ❀ ♡'],
+      ['luxe','فاخر','ألوان عاجية وتفاصيل ذهبية','✧ ✦ ✧'],
+      ['royal','ملكي','أناقة الألوان الليلية والذهبي','♛ ✦ ♛'],
+      ['garden','حديقة','طبيعة هادئة وألوان خضراء','❀ 🌿 ❀']
+    ].map(([theme,name,desc,orn])=>'<button class="demo-card" type="button" data-demo-theme="'+theme+'"><div class="demo-art long-invite" data-theme="'+theme+'"><div class="demo-art-inner"><div class="orn">'+orn+'</div><small>دعوة لحضور حفل زفاف</small><strong>هاني & تيزيغي</strong><small>20 نوفمبر 2027</small><div class="orn">♡ ─── ♡</div></div></div><h2>'+name+'</h2><p>'+desc+'</p><span class="demo-open">شاهدوا التصميم</span></button>').join('')+
+    '</section>';
+  document.body.appendChild(demo);
+  demo.querySelectorAll('[data-demo-theme]').forEach(card=>card.addEventListener('click',()=>{
+    const theme=card.dataset.demoTheme;
+    const sample={bride:'تيزيغي',groom:'هاني',date:'2027-11-20T20:00',time:'20:00',venue:'وهران',message:'يسعدنا أن تشاركونا فرحتنا في أجمل يوم من حياتنا.',theme};
+    showPublic(sample);
+    const back=document.createElement('button');back.className='demo-back';back.textContent='← رجوع إلى التصاميم';back.onclick=()=>location.href=location.pathname+'?view=demo';document.body.appendChild(back);
+  }));
+}else if(params.get('view')==='invite'&&inviteId){
+  document.body.classList.add('public-mode');
+  const holder=document.createElement('div');holder.id='publicInvitation';holder.className='public-invitation';holder.style.display='block';document.body.appendChild(holder);
+  $('closeCover').style.display='none';
+  $('coverPage').querySelector('.cover-inner .mini-kicker').textContent='دعوة خاصة لك';
+  holder.innerHTML='<div class="empty">جاري تحميل الدعوة...</div>';
+  fetch(API_URL+'/api/invitations/'+encodeURIComponent(inviteId))
+    .then(async response=>{const result=await response.json();if(!response.ok)throw new Error(result.error||'تعذر تحميل الدعوة');return result})
+    .then(result=>{
+      const x=result.invitation;
+      if(!x)throw new Error('بيانات الدعوة غير موجودة');
+      const isPreview=result.isPreview===true;
+      holder.style.display='none';showCover(x,isPreview);
+      $('reveal').onclick=()=>{$('env').classList.add('open');setTimeout(()=>showPublic(x,isPreview),650)};
+      $('env').onclick=$('reveal').onclick;
+      document.title='دعوة زفاف - '+(x.bride||'')+' & '+(x.groom||'');
+    })
+    .catch(error=>{holder.style.display='block';holder.innerHTML='<div class="empty" style="margin:30px auto;max-width:500px"><h2>تعذر فتح الدعوة</h2><p>'+esc(error.message)+'</p><p>قد يكون الرابط منتهي الصلاحية أو غير صحيح.</p></div>';console.error(error)});
+}else if(rawInvite){
+  try{const x=JSON.parse(rawInvite);document.body.classList.add('public-mode');const holder=document.createElement('div');holder.id='publicInvitation';holder.className='public-invitation';holder.style.display='none';document.body.appendChild(holder);$('closeCover').style.display='none';$('coverPage').querySelector('.cover-inner .mini-kicker').textContent='دعوة خاصة لك';showCover(x);document.title='دعوة زفاف - '+(x.bride||'')+' & '+(x.groom||'');}catch(e){document.body.classList.remove('public-mode');toast('رابط الدعوة غير صالح')}
+}else{updatePreview();renderTable();}
+</script></body></html>
